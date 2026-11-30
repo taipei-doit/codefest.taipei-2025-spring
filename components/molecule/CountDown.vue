@@ -28,6 +28,14 @@ const MS_PER_DAY = MS_PER_HOUR * 24;
 /** 每秒更新倒數時間 */
 const interval = ref<ReturnType<typeof setInterval> | null>(null);
 
+/** 倒數結束時的預設時間物件 */
+const ZERO_TIME_LEFT: TimeLeft = { days: '00', hours: '00', minutes: '00', seconds: '00' };
+
+// 格式化數字（確保雙位數，例如 "5" -> "05"）
+const formatNumber = (num: number) => {
+  return String(Math.floor(num)).padStart(2, '0');
+};
+
 /**
  * 計算剩餘時間
  */
@@ -35,7 +43,7 @@ const getTimeLeft = (): TimeLeft => {
   const now = new Date().getTime();
   const diff = targetTimestamp - now;
 
-  if (diff <= 0) return { days: '00', hours: '00', minutes: '00', seconds: '00' };
+  if (diff <= 0) return ZERO_TIME_LEFT;
 
   return {
     days: formatNumber(diff / MS_PER_DAY),
@@ -43,11 +51,6 @@ const getTimeLeft = (): TimeLeft => {
     minutes: formatNumber((diff / MS_PER_MINUTE) % 60),
     seconds: formatNumber((diff / MS_PER_SECOND) % 60),
   };
-};
-
-// 格式化數字（確保雙位數，例如 "5" -> "05"）
-const formatNumber = (num: number) => {
-  return String(Math.floor(num)).padStart(2, '0');
 };
 
 /**
