@@ -1,4 +1,3 @@
-ts
 <script setup lang="ts">
 import { Dialog, DialogPanel, DialogTitle, DialogDescription } from '@headlessui/vue';
 import type { PastPhoto } from '~/interfaces/past.interface';
@@ -21,6 +20,9 @@ const emit = defineEmits(['close']);
 
 const thumbsSwiper = ref<Swiper | null>(null);
 const mainSwiper = ref<Swiper | null>(null);
+
+const imageList = computed(() => props.activePhoto?.image_list ?? []);
+const hasMultipleImages = computed(() => imageList.value.length > 1);
 
 const setThumbsSwiper = (swiper: Swiper) => {
   try {
@@ -83,7 +85,7 @@ watch(
           </div>
           <DialogDescription class="text-lg leading-8">
             <!-- 單圖模式 -->
-            <div v-if="!props.activePhoto?.image_list.length" class="aspect-video">
+            <div v-if="!imageList.length" class="aspect-video">
               <img
                 :src="runtimeConfig.app.baseURL + props.activePhoto?.thumbnail"
                 class="w-full h-full object-cover lg:mb-0 mb-6"
@@ -92,7 +94,7 @@ watch(
             </div>
 
             <!-- 多圖模式 -->
-            <div v-else-if="props.activePhoto?.image_list?.length" class="lg:mb-0 mb-6">
+            <div v-else class="lg:mb-0 mb-6">
               <div class="relative">
                 <Swiper
                   :space-between="10"
@@ -105,7 +107,7 @@ watch(
                   class="mb-4"
                   @swiper="setMainSwiper"
                 >
-                  <SwiperSlide v-for="(item, index) in props.activePhoto?.image_list" :key="index">
+                  <SwiperSlide v-for="(item, index) in imageList" :key="index">
                     <div class="aspect-video">
                       <img
                         :src="runtimeConfig.app.baseURL + item"
@@ -117,7 +119,7 @@ watch(
                 </Swiper>
                 <!-- 自訂左按鈕 -->
                 <button
-                  v-if="props.activePhoto?.image_list?.length > 1"
+                  v-if="hasMultipleImages"
                   class="team-swiper-button-prev custom-nav-btn"
                 >
                   <img
@@ -129,7 +131,7 @@ watch(
                 </button>
                 <!-- 自訂右按鈕 -->
                 <button
-                  v-if="props.activePhoto?.image_list?.length > 1"
+                  v-if="hasMultipleImages"
                   class="team-swiper-button-next custom-nav-btn"
                 >
                   <img
@@ -141,7 +143,7 @@ watch(
                 </button>
               </div>
               <Swiper
-                v-if="props.activePhoto?.image_list?.length > 1"
+                v-if="hasMultipleImages"
                 :space-between="10"
                 :slides-per-view="'auto'"
                 :free-mode="true"
@@ -151,7 +153,7 @@ watch(
                 @swiper="setThumbsSwiper"
               >
                 <SwiperSlide
-                  v-for="(item, index) in props.activePhoto?.image_list"
+                  v-for="(item, index) in imageList"
                   :key="index"
                   class="thumb-slide"
                 >
