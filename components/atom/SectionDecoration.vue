@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed, defineProps, onMounted, onUnmounted, ref, withDefaults } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
 const props = withDefaults(
-  defineProps<{ 
-    direction?: 'left' | 'right'; 
+  defineProps<{
+    direction?: 'left' | 'right';
   }>(),
   {
     direction: 'left',
