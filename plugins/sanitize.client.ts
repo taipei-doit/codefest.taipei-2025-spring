@@ -1,13 +1,13 @@
 import { defineNuxtPlugin } from '#app';
 import DOMPurify from 'dompurify';
 
-export default defineNuxtPlugin(() => {
-  // 將 DOMPurify 的配置選項提取為一個常數，提高程式碼可讀性與未來修改的便利性。
-  const purifyOptions = { ADD_ATTR: ['target'] };
+// DOMPurify 配置常數，允許 target 屬性以維護開新頁面時的安全性
+const DEFAULT_PURIFY_OPTIONS = { ADD_ATTR: ['target'] } as const;
 
+export default defineNuxtPlugin(() => {
   return {
     provide: {
-      sanitize: (dirty: string) => DOMPurify.sanitize(dirty, purifyOptions),
+      sanitize: (dirty: string) => DOMPurify.sanitize(dirty, DEFAULT_PURIFY_OPTIONS),
     },
   };
 });
